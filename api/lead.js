@@ -3,9 +3,10 @@
  * Принимает заявки с сайта Лескванта, проверяет согласие по 152-ФЗ
  * и отправляет уведомление в Telegram-бота.
  *
- * Переменные окружения в Vercel (добавить после создания бота):
+ * Переменные окружения в Vercel:
  * - TELEGRAM_BOT_TOKEN  — токен от @BotFather
- * - TELEGRAM_CHAT_ID    — ID чата или группы (можно несколько через запятую)
+ * - TELEGRAM_CHAT_ID    — ID чата или группы (через запятую). Если не задан,
+ *                         автоматически берутся чаты, написавшие боту /start.
  */
 
 function escapeHtml(value) {
@@ -46,13 +47,69 @@ function jsonResponse(payload, status = 200) {
   });
 }
 
+async function discoverChatIds(token) {
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates?limit=50`);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !Array.isArray(data.result)) return [];
+    const ids = new Set();
+    for (const upd of data.result) {
+      const chat =
+        upd?.message?.chat ||
+        upd?.edited_message?.chat ||
+        upd?.channel_post?.chat ||
+        upd?.my_chat_member?.chat;
+      if (chat && chat.id !== undefined) {
+        ids.add(String(chat.id));
+      }
+    }
+    return Array.from(ids);
+  } catch (err) {
+    console.error('[api/lead] Failed to discover chat IDs:', err);
+    return [];
+  }
+}
+
+async function getBotUsername(token) {
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/getMe`);
+    const data = await res.json().catch(() => ({}));
+    return data?.ok ? data.result?.username || null : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET() {
   const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-  const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+  const explicitChatIds = (process.env.TELEGRAM_CHAT_ID || '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean);
+
+  if (!token) {
+    return jsonResponse({
+      ok: true,
+      service: 'leskvanta-leads',
+      telegramConfigured: false,
+      botUsername: null,
+      recipientsReady: 0
+    });
+  }
+
+  const [botUsername, discovered] = await Promise.all([
+    getBotUsername(token),
+    explicitChatIds.length ? Promise.resolve(explicitChatIds) : discoverChatIds(token)
+  ]);
+
   return jsonResponse({
     ok: true,
     service: 'leskvanta-leads',
-    telegramConfigured: Boolean(token && chatId)
+    telegramConfigured: Boolean(token && discovered.length > 0),
+    tokenSet: true,
+    botUsername,
+    recipientsReady: discovered.length,
+    chatIdSource: explicitChatIds.length ? 'env' : discovered.length ? 'auto_updates' : 'waiting_for_start'
   });
 }
 
@@ -68,7 +125,7 @@ export async function POST(request) {
     );
   }
 
-  // Антиспам honeypot — боты заполняют скрытое поле website
+  // Антиспам honeypot
   if (body && typeof body.website === 'string' && body.website.trim() !== '') {
     return jsonResponse({ ok: true, delivered: false, mode: 'filtered' }, 200);
   }
@@ -107,25 +164,29 @@ export async function POST(request) {
   const mskTime = formatMoscowTime();
 
   const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-  const rawChatIds = (process.env.TELEGRAM_CHAT_ID || '').trim();
-  const chatIds = rawChatIds
+  let chatIds = (process.env.TELEGRAM_CHAT_ID || '')
     .split(',')
     .map((id) => id.trim())
     .filter(Boolean);
 
+  if (token && chatIds.length === 0) {
+    chatIds = await discoverChatIds(token);
+  }
+
   if (!token || chatIds.length === 0) {
-    console.info('[api/lead] Received lead while Telegram env vars are not set:', {
+    console.info('[api/lead] Received lead while Telegram recipients are not ready yet:', {
       leadId,
       mskTime,
       type,
       city: city || null,
+      tokenSet: Boolean(token),
       consent: true,
       marketingConsent
     });
     return jsonResponse({
       ok: true,
       delivered: false,
-      mode: 'pending_telegram_config',
+      mode: token ? 'waiting_for_bot_start' : 'pending_telegram_config',
       leadId,
       timestamp: mskTime
     });
@@ -150,7 +211,7 @@ export async function POST(request) {
   const endpoint = `https://api.telegram.org/bot${token}/sendMessage`;
 
   try {
-    const results = await Promise.all(
+    const settled = await Promise.allSettled(
       chatIds.map(async (chatId) => {
         const tgRes = await fetch(endpoint, {
           method: 'POST',
@@ -164,16 +225,19 @@ export async function POST(request) {
         });
         const data = await tgRes.json().catch(() => ({}));
         if (!tgRes.ok || !data.ok) {
-          throw new Error(`Telegram API error (${tgRes.status}): ${data.description || 'unknown'}`);
+          throw new Error(`Telegram API (${chatId}): ${data.description || tgRes.status}`);
         }
         return data;
       })
     );
 
-    console.info('[api/lead] Sent lead to Telegram:', {
-      leadId,
-      recipients: results.length
-    });
+    const succeeded = settled.filter((r) => r.status === 'fulfilled').length;
+    if (succeeded === 0) {
+      const firstErr = settled[0]?.reason;
+      throw firstErr || new Error('No Telegram recipient succeeded');
+    }
+
+    console.info('[api/lead] Sent lead to Telegram:', { leadId, recipients: succeeded });
 
     return jsonResponse({
       ok: true,

@@ -2,6 +2,67 @@
    Лескванта — портфолио реальных работ, фильтры, лайтбокс, cookie, Telegram API
    ========================================================================== */
 
+const CREST_SHOWCASE = [
+  {
+    id: 'heraldic-crest-pair',
+    categories: ['ceilings', 'doors'],
+    categoryLabel: 'В наличии и на заказ · Ручная резьба',
+    ratio: 'landscape',
+    title: 'Резной герб РФ из массива дуба в плетёной раме',
+    place: 'Доставка по всей России',
+    image: 'images/work-heraldic-crest.jpg',
+    summary: 'Объёмный резной герб из цельного массива дуба с бронзовым патинированием и резным плетёным багетом.',
+    description:
+      'Авторская работа мастеров-резчиков Лескванты. Щит и объёмный барельеф двуглавого орла вырезаны из отборного массива дуба, вручную тонированы и патинированы под старую бронзу, оформлены в декоративный плетёный багет. Подходит для кабинета руководителя, приёмной или статусного подарка — есть готовые экземпляры и изготовление под ваш размер и цвет стен.',
+    specs: {
+      'Материал': 'Цельный массив дуба и бука камерной сушки',
+      'Отделка': 'Ручная резьба, тонировка, бронзовая патина, матовый лак',
+      'Рама': 'Резной плетёный багет (возможен подбор под интерьер)',
+      'Наличие и сроки': 'Есть в наличии / на заказ от 2–3 недель',
+      'Доставка': 'Москва, МО и отправка транспортной по всей России'
+    },
+    inquiryType: 'Резной герб РФ из массива'
+  },
+  {
+    id: 'heraldic-crest-pair-live',
+    categories: ['ceilings', 'doors'],
+    categoryLabel: 'Живое фото готовой пары · Ручная резьба',
+    ratio: 'landscape',
+    title: 'Готовые резные гербы перед отправкой заказчикам',
+    place: 'Цех в д. Соболево, МО',
+    image: 'images/work-heraldic-pair.jpg',
+    summary: 'Парные резные гербы с тёплой тонировкой дуба и золотисто-бронзовым патинированием.',
+    description:
+      'Живая фотография двух готовых изделий из нашего цеха. Можно заказать как один герб, так и парный комплект в едином тоне дерева и патины — каждый экземпляр доводится вручную резчиком и покрывается защитным лаком.',
+    specs: {
+      'Материал': 'Цельный массив дуба и бука',
+      'Патина': 'Старая бронза с деликатным золочением',
+      'Упаковка': 'Жёсткий защитный короб для доставки по РФ',
+      'Доставка': 'По Москве, МО и всей России'
+    },
+    inquiryType: 'Резной герб РФ из массива'
+  },
+  {
+    id: 'heraldic-crest-interior',
+    categories: ['ceilings', 'doors'],
+    categoryLabel: 'Пример в интерьере · Кабинет',
+    ratio: 'landscape',
+    title: 'Резной герб в составе классических буазери кабинета',
+    place: 'Москва',
+    image: 'images/carved-panel.jpg',
+    summary: 'Интеграция резного герба в стеновые панели буазери в едином оттенке дерева.',
+    description:
+      'Помимо отдельного настенного панно, можем вписать резной герб (государственный, ведомственный или фамильный) прямо в деревянную обшивку кабинета, библиотеку или парадный портал в одном цвете с остальной столяркой.',
+    specs: {
+      'Материал': 'Массив дуба, резьба по дереву',
+      'Формат': 'Настенное панно или встроенный элемент буазери',
+      'Персонализация': 'Любой размер, оттенок патины, фамильный или ведомственный герб',
+      'Срок': 'От 2 до 4 недель'
+    },
+    inquiryType: 'Резной герб РФ из массива'
+  }
+];
+
 const HERO_PROJECT = {
   id: 'work-classic-staircase',
   categories: ['stairs', 'ceilings'],
@@ -424,7 +485,32 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key === 'ArrowRight') populateModal(activeModalIndex + 1);
   });
 
-  /* ---------- Кнопка блока Дизайнерский проект ---------- */
+  /* Панелька «Резной герб» на главном экране */
+  const openCrestModal = () => openModal(0, CREST_SHOWCASE);
+  document.getElementById('crestViewBtn')?.addEventListener('click', openCrestModal);
+  const crestMediaTrigger = document.getElementById('crestViewTrigger');
+  if (crestMediaTrigger) {
+    crestMediaTrigger.addEventListener('click', openCrestModal);
+    crestMediaTrigger.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCrestModal();
+      }
+    });
+  }
+
+  document.getElementById('crestBuyBtn')?.addEventListener('click', () => {
+    const select = document.getElementById('projectType');
+    const message = document.getElementById('clientMessage');
+    if (select) select.value = 'Резной герб РФ из массива';
+    if (message) {
+      message.value = 'Хочу купить / заказать резной герб РФ из массива дуба. Подскажите наличие, размеры и стоимость.';
+    }
+    document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('clientName')?.focus(), 450);
+  });
+
+  /* Кнопка блока Дизайнерский проект */
   document.getElementById('orderDesignBtn')?.addEventListener('click', () => {
     const select = document.getElementById('projectType');
     const message = document.getElementById('clientMessage');

@@ -66,18 +66,45 @@
     <!-- Первый экран -->
     <section class="hero">
       <div class="container">
-        <div class="hero-copy">
-          <p class="eyebrow">Столярное производство полного цикла · С&nbsp;2000&nbsp;года · Вся Россия</p>
-          <h1>Шкафы, лестницы, двери и&nbsp;интерьеры из&nbsp;массива</h1>
-          <p class="hero-lead">
-            Изготавливаем на&nbsp;заказ встроенные шкафы, библиотеки, лестницы, классические двери,
-            резные арки и&nbsp;порталы, кессонные потолки и&nbsp;буазери из&nbsp;ценных пород дерева
-            с&nbsp;европейской фурнитурой. Свой цех в&nbsp;д.&nbsp;Соболево (МО), доставка и&nbsp;монтаж&nbsp;— по&nbsp;всей России.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Смотреть наши работы</a>
-            <a href="#contacts" class="text-link">Рассчитать проект <span aria-hidden="true">→</span></a>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="eyebrow">Столярное производство полного цикла · С&nbsp;2000&nbsp;года · Вся Россия</p>
+            <h1>Шкафы, лестницы, двери и&nbsp;интерьеры из&nbsp;массива</h1>
+            <p class="hero-lead">
+              Изготавливаем на&nbsp;заказ встроенные шкафы, библиотеки, лестницы, классические двери,
+              резные арки и&nbsp;порталы, кессонные потолки и&nbsp;буазери из&nbsp;ценных пород дерева
+              с&nbsp;европейской фурнитурой. Свой цех в&nbsp;д.&nbsp;Соболево (МО), доставка и&nbsp;монтаж&nbsp;— по&nbsp;всей России.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Смотреть наши работы</a>
+              <a href="#contacts" class="text-link">Рассчитать проект <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+
+          <!-- Отдельная панелька: Резной герб РФ из массива -->
+          <aside class="crest-panel" aria-label="Резной герб РФ из массива дерева">
+            <div class="crest-panel-media" id="crestViewTrigger" role="button" tabindex="0" aria-label="Посмотреть резной герб из массива крупно">
+              <img
+                src="images/work-heraldic-crest.jpg"
+                alt="Резной герб Российской Федерации из массива дуба с бронзовым патинированием в плетёной раме — Лескванта"
+                width="1200"
+                height="900"
+                loading="eager"
+              >
+            </div>
+            <div class="crest-panel-body">
+              <p class="crest-eyebrow">Готовые изделия и&nbsp;на&nbsp;заказ</p>
+              <h2 class="crest-title">Резной герб из&nbsp;массива дуба</h2>
+              <p class="crest-desc">
+                Объёмная ручная резьба, патина под&nbsp;старую бронзу и&nbsp;плетёная рама.
+                Для&nbsp;кабинетов и&nbsp;в&nbsp;подарок&nbsp;— отправка по&nbsp;всей России.
+              </p>
+              <div class="crest-actions">
+                <button type="button" class="btn btn-primary crest-buy-btn" id="crestBuyBtn">Заказать / купить</button>
+                <button type="button" class="text-link crest-view-btn" id="crestViewBtn">Посмотреть <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <figure class="hero-visual" id="heroProjectTrigger" role="button" tabindex="0" aria-label="Открыть подробности работы: Маршевая лестница из массива дуба и кессонный потолок">
@@ -590,6 +617,7 @@
                     <option value="Библиотека, кабинет или кухня">Библиотека, кабинет или&nbsp;кухня</option>
                     <option value="Кессонный потолок или буазери">Кессонный потолок или&nbsp;буазери</option>
                     <option value="Дизайнерский проект с командой">Дизайнерский проект с&nbsp;нашей командой</option>
+                    <option value="Резной герб РФ из массива">Резной герб РФ из&nbsp;массива (купить / заказать)</option>
                     <option value="Резьба и индивидуальный декор">Резьба и&nbsp;индивидуальный декор</option>
                     <option value="Другое">Другая столярная задача</option>
                   </select>
