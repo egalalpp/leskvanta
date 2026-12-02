@@ -1,327 +1,217 @@
 /* ==========================================================================
-   Лескванта — карусель 10 домов, интерьеры, лайтбокс, платёжка и форма
+   Лескванта — портфолио реальных работ, фильтры, лайтбокс, cookie, Telegram API
    ========================================================================== */
 
 const HERO_PROJECT = {
-  id: 'spiral-staircase',
-  category: 'stairs',
-  categoryLabel: 'Лестницы и отделка',
-  title: 'Винтовая лестница, кессонный потолок и буазери',
-  place: 'Рублёвское шоссе, МО · 2025',
-  image: 'images/staircase-hero.jpg',
-  summary: 'Комплексная отделка двусветного холла: точёная винтовая лестница, глубокие кессоны на потолке и стеновые панели из тёмного ореха.',
+  id: 'work-classic-staircase',
+  categories: ['stairs', 'ceilings'],
+  categoryLabel: 'Лестницы и потолки',
+  ratio: 'landscape',
+  title: 'Маршевая лестница из массива дуба и кессонный потолок',
+  place: 'Московская область',
+  image: 'images/work-classic-staircase.jpg',
+  summary: 'Парадная лестница с точёными балясинами, резными столбами с шишками, стеновыми панелями буазери и кессонами с мансардным светом.',
   description:
-    'Проект выполнен по индивидуальным замерам целиком в нашем цеху в деревне Соболево. Опорный столб, изогнутый поручень и балясины выточены из отборного массива, кессонная решётка со встроенным освещением точно увязана по осям с настенными панелями буазери.',
+    'Комплексная отделка двусветного холла. Лестничный марш, балюстрада второго этажа, настенные панели буазери, экран радиатора и кессонный потолок вокруг светового фонаря выполнены из единой партии отборного дуба и выкрашены в глубокий тёплый коньячный тон.',
   specs: {
-    'Порода дерева': 'Американский орех и массив дуба',
-    'Покрытие': 'Матовая тонировка и лак Tikkurila',
-    'Объём работ': 'Лестница, потолок 64 м², панели стен',
-    'Срок в цеху': '11 недель + 10 дней монтаж'
+    'Порода дерева': 'Отборный массив дуба',
+    'Элементы': 'Лестница, балюстрада, буазери, кессонный потолок',
+    'Детали': 'Резные навершия-шишки, подступёнки с фрезеровкой',
+    'Покрытие': 'Тонировка и износостойкий полуматовый лак'
   },
-  inquiryType: 'Лестница или отделка деревом'
+  inquiryType: 'Лестница или балюстрада'
 };
-
-const HOUSES = [
-  {
-    id: 'house-novaya-riga',
-    categoryLabel: 'Деревянный дом · 01',
-    title: 'Дом из клееного бруса с террасой из лиственницы',
-    place: 'Новорижское шоссе, МО · 285 м²',
-    woodShort: 'Клееный брус (ангарская сосна) и сибирская лиственница',
-    image: 'images/timber-house.jpg',
-    summary: 'Тёплый двухэтажный дом в сосновом лесу с широкой верандой из лиственницы, панорамным остеклением и спокойной плоской архитектурой кровли.',
-    description:
-      'Построен для круглогодичного проживания большой семьи. Стены из плотного клееного бруса ангарской сосны сечением 240×270 мм не требуют дополнительной обшивки, а открытая терраса 48 м² и подшивка свесов выполнены из отборной сибирской лиственницы.',
-    specs: {
-      'Порода дерева': 'Ангарская сосна (клееный брус) + сибирская лиственница',
-      'Площадь': '285 м² + терраса 48 м²',
-      'Покрытие': 'Атмосферостойкое масло Tikkurila',
-      'Регион': 'Московская область (возможна сборка по всей РФ)',
-      'Срок': '6 месяцев под ключ'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-kelo-karelia',
-    categoryLabel: 'Деревянный дом · 02',
-    title: 'Северная усадьба из карельской сухостойной сосны Kelo',
-    place: 'Республика Карелия · 240 м²',
-    woodShort: 'Карельская сухостойная сосна Kelo (бревно 34–38 см)',
-    image: 'images/house-kelo.jpg',
-    summary: 'Дом из природно высохшей серебристой сосны кело на берегу озера — не даёт усадки, не нуждается в покраске и служит десятилетиями.',
-    description:
-      'Для стен отобрано цельное сухостойное бревно кело, созревшее на корню в северных лесах. Дом поставлен на цоколь из колотого гранита, крыша накрыта натуральной деревянной дранкой, а панорамное окно гостиной выходит прямо на водную гладь.',
-    specs: {
-      'Порода дерева': 'Карельская сухостойная сосна Kelo, терраса — лиственница',
-      'Площадь': '240 м² + палубная терраса по периметру',
-      'Кровля': 'Натуральная деревянная дранка (лиственница)',
-      'Регион': 'Карелия (доставка и рубка в любой регион)',
-      'Срок': '7 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-altai-chalet',
-    categoryLabel: 'Деревянный дом · 03',
-    title: 'Горное шале из алтайского кедра и природного камня',
-    place: 'Красная Поляна, Сочи · 360 м²',
-    woodShort: 'Цельный алтайский кедр и дубовые балки',
-    image: 'images/house-chalet.jpg',
-    summary: 'Просторное двухэтажное шале с глубокими свесами кровли, мощными кедровыми балками, каменным цоколем и широким балконом с видом на горы.',
-    description:
-      'Алтайский кедр держит комфортный микроклимат при горной влажности и наполняет дом лёгким хвойным ароматом. Несущие столбы и ограждения балкона усилены массивом дуба, первый этаж облицован природным тёмным камнем.',
-    specs: {
-      'Порода дерева': 'Алтайский кедр камерной сушки + массив дуба',
-      'Площадь': '360 м² · 2 этажа и каменная терраса',
-      'Кровля': 'Фальцевая матовая кровля с усиленными стропилами',
-      'Регион': 'Краснодарский край, Сочи',
-      'Срок': '8 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-repino-larch',
-    categoryLabel: 'Деревянный дом · 04',
-    title: 'Одноэтажная резиденция из лиственницы и термоясеня',
-    place: 'Репино, Ленинградская обл. · 195 м²',
-    woodShort: 'Сибирская лиственница и тёмный термоясень',
-    image: 'images/house-modern-larch.jpg',
-    summary: 'Лаконичный одноэтажный дом с плоской кровлей, утопленной крытой верандой и витражами в пол среди соснового парка.',
-    description:
-      'Современная архитектура без лишних украшений: вертикальный планкен из сибирской лиственницы сочетается с глубоким графитовым оттенком термоясеня. Внутри — единое пространство гостиной, кухни и тёплой веранды на одном уровне с садом.',
-    specs: {
-      'Порода дерева': 'Сибирская лиственница и термообработанный ясень',
-      'Площадь': '195 м² · 1 этаж без ступеней',
-      'Остекление': 'Тёплый алюминиевый профиль, энергосберегающий стеклопакет',
-      'Регион': 'Санкт-Петербург и Ленобласть',
-      'Срок': '5,5 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-angara-estate',
-    categoryLabel: 'Деревянный дом · 05',
-    title: 'Классическая усадьба из рубленной ангарской сосны',
-    place: 'Истринский район, МО · 310 м²',
-    woodShort: 'Отборная ангарская сосна ручной рубки (36–40 см)',
-    image: 'images/house-log-estate.jpg',
-    summary: 'Большой родовой сруб из золотистой ангарской сосны с широким крыльцом, аккуратной резьбой наличников и фальцевой кровлей.',
-    description:
-      'Каждое бревно плотной сибирской ангарской сосны подгонялось вручную в чашу с замком, чтобы стены не продувались даже в суровые морозы. Входные двери и вся внутренняя столярка выполнены из дуба в нашем цеху.',
-    specs: {
-      'Порода дерева': 'Ангарская сосна ручной рубки + двери из дуба',
-      'Площадь': '310 м² · 2 этажа и круговое крыльцо',
-      'Отделка': 'Шлифовка, натуральное масло, деликатная резьба',
-      'Регион': 'Московская область',
-      'Срок': '8 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-fachwerk-oak',
-    categoryLabel: 'Деревянный дом · 06',
-    title: 'Фахверковый дом из клееного дуба с панорамным стеклом',
-    place: 'Калужская область · 270 м²',
-    woodShort: 'Клееный дуб (несущий каркас) и лиственница',
-    image: 'images/house-fachwerk.jpg',
-    summary: 'Светлый дом на опушке леса с мощным тёмным дубовым каркасом, вторым светом и открытой деревянной террасой с подсветкой.',
-    description:
-      'Силовой стоечно-балочный каркас собран из клееного дуба под тёмным маслом — дерево остаётся полностью открытым и снаружи, и внутри гостиной. Безрамное панорамное остекление растворяет границу между домом и лугом.',
-    specs: {
-      'Порода дерева': 'Клееный дуб + палубная доска из лиственницы',
-      'Площадь': '270 м² · второй свет 6,4 м',
-      'Остекление': 'Мультифункциональные двухкамерные стеклопакеты',
-      'Регион': 'Калужская область',
-      'Срок': '6 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-barnhouse-zavidovo',
-    categoryLabel: 'Деревянный дом · 07',
-    title: 'Лесной барнхаус из обожжённой лиственницы и ясеня',
-    place: 'Завидово, Тверская обл. · 165 м²',
-    woodShort: 'Обожжённая брашированная лиственница и светлый ясень',
-    image: 'images/house-barnhouse.jpg',
-    summary: 'Компактный выразительный дом в хвойном лесу: тёмный фасад в технике обжига и тёплая медовая входная ниша из ясеня.',
-    description:
-      'Обжиг и браширование защищают сибирскую лиственницу от влаги и ультрафиолета естественным образом — фасад не требует обновления краски. Внутри всё обшито светлым ясенем, установлена чугунная печь-камин.',
-    specs: {
-      'Порода дерева': 'Обожжённая сибирская лиственница + интерьер из ясеня',
-      'Площадь': '165 м² + терраса 32 м²',
-      'Технология': 'Обжиг Shou Sugi Ban + натуральное масло',
-      'Регион': 'Тверская область',
-      'Срок': '4,5 месяца'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-cedar-ekb',
-    categoryLabel: 'Деревянный дом · 08',
-    title: 'Семейная резиденция из сибирского кедра с баней и купелью',
-    place: 'Свердловская область (Екатеринбург) · 340 м²',
-    woodShort: 'Сибирский кедр камерной сушки и лиственница',
-    image: 'images/house-cedar-complex.jpg',
-    summary: 'Основной жилой дом и банный комплекс под единой тёплой галереей, плюс уличная кедровая купель на просторной веранде.',
-    description:
-      'Продуманный загородный комплекс для уральского климата: толстые стены из сибирского кедра держат тепло в минус тридцать, крытый переход соединяет дом с парной из липы и кедра, а на террасе встроена купель с подогревом.',
-    specs: {
-      'Порода дерева': 'Сибирский кедр + отделка парной из липы и кедра',
-      'Площадь': '340 м² (дом + банный корпус + галерея)',
-      'Особенности': 'Кедровая купель на террасе, каменные ступени',
-      'Регион': 'Свердловская область',
-      'Срок': '8 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-lake-kazan',
-    categoryLabel: 'Деревянный дом · 09',
-    title: 'Двухэтажный дом у озера из северной ели и лиственницы',
-    place: 'Республика Татарстан (Казань) · 230 м²',
-    woodShort: 'Клееный брус северной ели и террасная лиственница',
-    image: 'images/house-lakehouse.jpg',
-    summary: 'Просторный дом прямо у воды с широким пирсом-террасой, балконом и панорамной гостиной, отражающейся в озере.',
-    description:
-      'Светлый брус северной ели практически не темнеет и не выделяет лишней смолы. Большой настил из сибирской лиственницы вынесен над береговой линией на винтовых сваях — идеален для спокойных вечеров у воды.',
-    specs: {
-      'Порода дерева': 'Северная ель (клееный брус) + терраса из лиственницы',
-      'Площадь': '230 м² + пирс-терраса 60 м²',
-      'Кровля': 'Тёмный матовый клик-фальц',
-      'Регион': 'Республика Татарстан',
-      'Срок': '6 месяцев'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  },
-  {
-    id: 'house-guest-sobolevo',
-    categoryLabel: 'Деревянный дом · 10',
-    title: 'Гостевой дом-шале из дуба и сосны в сосновом бору',
-    place: 'д. Соболево, МО · 140 м²',
-    woodShort: 'Массив дуба, профилированная сосна и натуральный камень',
-    image: 'images/house-guest-pine.jpg',
-    summary: 'Уютный дом с раздвижными стеклянными дверями на палубную террасу, каменным каминным дымоходом и кровлей из дранки.',
-    description:
-      'Идеальный формат гостевого дома, кабинета на природе или дачи для круглогодичного отдыха. Несущие дубовые колонны, тёплые сосновые стены, встроенная библиотека из нашего цеха и настоящий дровяной камин.',
-    specs: {
-      'Порода дерева': 'Профилированная сосна + несущие колонны из дуба',
-      'Площадь': '140 м² + терраса 26 м²',
-      'Особенности': 'Дровяной камин, кровля из дранки, встроенная мебель',
-      'Регион': 'Московская область (д. Соболево)',
-      'Срок': '4 месяца'
-    },
-    inquiryType: 'Деревянный дом под ключ'
-  }
-];
 
 const PROJECTS = [
   {
-    id: 'executive-library',
-    category: 'furniture',
-    categoryLabel: 'Кабинеты и мебель',
-    title: 'Угловая библиотека и кабинет из тёмного дуба',
-    place: 'Москва, ЦАО · 2025',
-    image: 'images/library-study.jpg',
-    summary: 'Встроенная система стеллажей от пола до потолка с ТВ-нишей, скрытой проводкой и рабочим столом с латунными вставками.',
+    id: 'work-mansard-ceiling',
+    categories: ['ceilings', 'stairs'],
+    categoryLabel: 'Потолки и балюстрада',
+    ratio: 'landscape',
+    title: 'Мансардный кессонный потолок, балюстрада и кабинет',
+    place: 'Московская область',
+    image: 'images/work-mansard-ceiling.jpg',
+    summary: 'Облицовка сложного скатного потолка кессонами из массива дуба, точёная балюстрада и встроенный буфет со стеклом.',
     description:
-      'Стеллажи огибают угол кабинета без видимых зазоров и компенсируют геометрию стен. В центральной панели заложены кабель-каналы и скрытые розетки, а рабочий стол выполнен в едином шпоне и тоне с библиотекой.',
+      'Точная геометрия наклонной кровли потребовала индивидуального шаблонирования каждого кессона в цеху в д. Соболево. В едином стиле выполнены резные столбы ограждения, встроенные шкафы-витрины с раскладкой и кабинетный стол.',
     specs: {
-      'Материалы': 'Морёный дуб, шпон, шлифованная латунь',
-      'Фурнитура': 'Blum (скрытые направляющие с доводкой)',
-      'Габариты': '6,4 × 3,8 м, высота 3,15 м',
-      'Срок': '7 недель под ключ'
+      'Порода дерева': 'Массив и шпон дуба',
+      'Элементы': 'Кессоны скатной кровли, балюстрада, витрины, кабинет',
+      'Фурнитура': 'Blum, декоративные петли и раскладка по стеклу',
+      'Отделка': 'Тёплая тонировка и защитный лак'
     },
-    inquiryType: 'Кабинет, библиотека или шкаф'
+    inquiryType: 'Кессонный потолок или буазери'
   },
   {
-    id: 'oak-foyer-stairs',
-    category: 'stairs',
-    categoryLabel: 'Лестницы и отделка',
-    title: 'Маршевая лестница и парадный холл из массива дуба',
-    place: 'Одинцовский район, МО · 2025',
-    image: 'images/oak-foyer-stairs.jpg',
-    summary: 'Классическая дубовая лестница с точёными балясинами, цельным гнутым поручнем, панелями стен и филёнчатыми дверями.',
+    id: 'work-bedroom-wardrobes',
+    categories: ['furniture', 'doors'],
+    categoryLabel: 'Шкафы и порталы',
+    ratio: 'landscape',
+    title: 'Встроенные шкафы до потолка и резной дверной портал',
+    place: 'Москва',
+    image: 'images/work-bedroom-wardrobes.jpg',
+    summary: 'Симметричные шкафы в матовой серо-бежевой эмали с латунными ручками, встроенные вплотную к лепному карнизу, и классическая дверь.',
     description:
-      'Светлый холл загородного дома, где лестница, стеновые панели и двустворчатая дверь в гостиную выполнены из одной партии отборного дуба. Все стыки собраны без видимого крепежа, ступени защищены износостойким матовым лаком.',
+      'Фасады выполнены в шелковисто-матовой эмали с подбором оттенка под стены и плинтус. Антресольные и основные секции собраны с минимальными зазорами, а дверной блок справа дополнен высоким резным порталом.',
     specs: {
-      'Порода дерева': 'Отборный массив дуба',
-      'Покрытие': 'Натуральная тонировка и паркетный лак',
-      'Комплект': 'Лестница, стеновые панели, двустворчатая дверь',
-      'Срок': '9 недель под ключ'
+      'Материалы': 'МДФ высокой плотности, массив для портала, эмаль',
+      'Фурнитура': 'Скрытые петли Blum, вытянутые ручки из латуни',
+      'Особенность': 'Точная подгонка к гипсовой лепнине без щелей',
+      'Монтаж': 'Под ключ с регулировкой всех фасадов'
     },
-    inquiryType: 'Лестница или отделка деревом'
+    inquiryType: 'Встроенные шкафы или гардеробная'
   },
   {
-    id: 'house-living',
-    category: 'stairs',
-    categoryLabel: 'Лестницы и отделка',
-    title: 'Гостиная с дубовыми балками и встроенными стеллажами',
-    place: 'Московская область · 2025',
-    image: 'images/house-living.jpg',
-    summary: 'Интерьерная отделка деревянного дома: открытые дубовые балки, встроенные шкафы и спокойная тёплая цветовая гамма.',
+    id: 'work-fireplace-library',
+    categories: ['furniture'],
+    categoryLabel: 'Шкафы и библиотеки',
+    ratio: 'portrait',
+    title: 'Симметричная библиотека из дуба с подсветкой у камина',
+    place: 'Москва',
+    image: 'images/work-fireplace-library.jpg',
+    summary: 'Две встроенные библиотеки от пола до лепного карниза с тёплой LED-подсветкой полок, глухими антресолями и нижними ящиками.',
     description:
-      'Задача была сделать деревянный интерьер светлым и воздушным, без тяжеловесности. Массив натурального дуба под прозрачным маслом сочетается с известковой штукатуркой и тёплым камнем камина.',
+      'Стеллажи плотно обрамляют каменный каминный портал и ТВ-зону. В каждую полку фрезерован алюминиевый профиль с рассеивателем под тёплый свет, а рисунок дубового шпона подобран вертикально по всей высоте фасадов.',
     specs: {
-      'Порода дерева': 'Отборный дуб натурального тона',
-      'Элементы': 'Балки перекрытия, встроенная библиотека, портал',
-      'Покрытие': 'Натуральное матовое масло-воск',
-      'Срок': '8 недель'
+      'Материалы': 'Натуральный шпон и массив дуба',
+      'Подсветка': 'Скрытый тёплый LED-профиль в каждой полке',
+      'Фурнитура': 'Blum с доводчиками, латунные ручки',
+      'Комплектация': 'Две библиотеки, нижние тумбы и антресоли'
     },
-    inquiryType: 'Лестница или отделка деревом'
+    inquiryType: 'Библиотека, кабинет или кухня'
   },
   {
-    id: 'walnut-kitchen',
-    category: 'furniture',
-    categoryLabel: 'Кабинеты и мебель',
-    title: 'Кухня с островом и столовая из ореха и ясеня',
-    place: 'Санкт-Петербург · 2024',
-    image: 'images/kitchen-walnut.jpg',
-    summary: 'Фасады с непрерывным вертикальным рисунком шпона, массивный остров с камнем и обеденная группа из дуба.',
+    id: 'work-door-portal',
+    categories: ['doors'],
+    categoryLabel: 'Двери, арки и порталы',
+    ratio: 'portrait',
+    title: 'Филёнчатая дверь в эмали с резным порталом-аркой',
+    place: 'Москва',
+    image: 'images/work-door-portal.jpg',
+    summary: 'Классическое полотно с резным картушем, высоким каннелированным порталом, бусинным декором и наличниками.',
     description:
-      'Все фасады раскроены из одной пачки шпона, чтобы текстура дерева переходила с дверцы на дверцу без разрыва. Внутри — усиленная европейская фурнитура, рассчитанная на ежедневную нагрузку большой семьи.',
+      'Дверной блок и высокий декоративный портал вытягивают пропорции комнаты к потолку и объединяют стиль комнаты со встроенным шкафом. Все профили и резной декор выкрашены в единую шелковисто-матовую эмаль.',
     specs: {
-      'Материалы': 'Американский орех, ясень, натуральный травертин',
-      'Фурнитура': 'Blum Legrabox и петли Hettich',
-      'Комплектация': 'Кухня, остров, обеденный стол на 8 персон',
-      'Срок': '6 недель + доставка и монтаж'
+      'Материалы': 'Массив бука и МДФ под эмаль',
+      'Декор': 'Каннелюры, резной картуш, бусинный молдинг',
+      'Фурнитура': 'Скрытые петли, латунная ручка и замок',
+      'Покрытие': 'Многослойная износостойкая эмаль'
     },
-    inquiryType: 'Кухня из массива'
+    inquiryType: 'Двери, арки и резные порталы'
   },
   {
-    id: 'carved-heraldic',
-    category: 'decor',
-    categoryLabel: 'Резьба и декор',
+    id: 'work-spiral-glass-stairs',
+    categories: ['stairs'],
+    categoryLabel: 'Лестницы и балюстрады',
+    ratio: 'portrait',
+    title: 'Винтовая лестница из тёмного ореха с гнутым стеклом',
+    place: 'Московская область',
+    image: 'images/work-spiral-glass-stairs.jpg',
+    summary: 'Скульптурная винтовая лестница с каннелированным центральным столбом, гнутым деревянным поручнем и стеклянным ограждением.',
+    description:
+      'Сложная радиусная геометрия: гнуто-клеёный поручень из массива плавно повторяет траекторию подъёма, а закалённое моллированное стекло делает конструкцию лёгкой и пропускает свет по всему первому этажу.',
+    specs: {
+      'Порода дерева': 'Тёмный орех / тонированный массив дуба',
+      'Ограждение': 'Гнутое закалённое стекло триплекс + дерево',
+      'Центральный столб': 'Цельный каннелированный столб из массива',
+      'Сборка': 'Контрольная примерка в цеху и монтаж на объекте'
+    },
+    inquiryType: 'Лестница или балюстрада'
+  },
+  {
+    id: 'work-library-closeup',
+    categories: ['furniture'],
+    categoryLabel: 'Шкафы и библиотеки',
+    ratio: 'portrait',
+    title: 'Крупный план: дубовая библиотека, латунь и поручень',
+    place: 'Москва',
+    image: 'images/work-library-closeup.jpg',
+    summary: 'Деталь реализации: стыковка шпона, утопленная подсветка, выдвижные ящики с латунной фурнитурой и дубовый поручень.',
+    description:
+      'Особое внимание уделено деталям: зазоры по дверцам выведены в миллиметр, тёплый оттенок дуба на поручне лестницы точно совпадает с тоном библиотечных полок, а розетки аккуратно интегрированы в заднюю стенку.',
+    specs: {
+      'Материалы': 'Отборный дуб, натуральный шпон, латунь',
+      'Фурнитура': 'Направляющие полного выдвижения Blum',
+      'Электрика': 'Скрытая разводка LED-подсветки и розеток',
+      'Отделка': 'Матовое масло-лак с сохранением поры дерева'
+    },
+    inquiryType: 'Библиотека, кабинет или кухня'
+  },
+  {
+    id: 'work-white-oak-stairs',
+    categories: ['stairs'],
+    categoryLabel: 'Лестницы и балюстрады',
+    ratio: 'portrait',
+    title: 'Лестница в белой эмали со ступенями из дуба и хромом',
+    place: 'Московская область',
+    image: 'images/work-white-oak-stairs.jpg',
+    summary: 'Двухцветная маршевая лестница: белые тетивы и подступёнки, тёплые дубовые ступени и балясины со вставками из полированного металла.',
+    description:
+      'Светлое решение для современного классического дома. Заглавный столб украшен зеркальными металлическими вставками, а квадратные балясины с хромированными муфтами подчёркивают чёткий ритм марша.',
+    specs: {
+      'Материалы': 'Массив дуба (ступени) + эмаль + полированный металл',
+      'Покрытие': 'Белая матовая эмаль и износостойкий паркетный лак',
+      'Конструкция': 'Закрытая двухмаршевая лестница с площадкой',
+      'Монтаж': 'Без видимого крепежа, с примыканием к плинтусу'
+    },
+    inquiryType: 'Лестница или балюстрада'
+  },
+  {
+    id: 'work-modern-oak-stairs',
+    categories: ['stairs'],
+    categoryLabel: 'Лестницы и балюстрады',
+    ratio: 'portrait',
+    title: 'Современная лестница с дубовыми ступенями и подиумом',
+    place: 'Московская область',
+    image: 'images/work-modern-oak-stairs.jpg',
+    summary: 'Минималистичная белая лестница с плавным изгибом подшивки, забежными ступенями из светлого дуба и встроенным подиумом-нишей.',
+    description:
+      'Установлена у высоких панорамных окон. Вертикальные реечные балясины не перекрывают свет, а основание лестницы переходит в аккуратный дубовый подиум с утопленной нишей под зимний сад или декор.',
+    specs: {
+      'Порода дерева': 'Светлый дуб натурального оттенка + белая эмаль',
+      'Особенности': 'Забежные ступени, подиум-ниша, подоконники в тон',
+      'Стиль': 'Современный минимализм / скандинавская классика',
+      'Отделка': 'Матовое масло-воск, не скользящее при ходьбе'
+    },
+    inquiryType: 'Лестница или балюстрада'
+  },
+  {
+    id: 'work-balustrade-ceiling',
+    categories: ['ceilings', 'stairs'],
+    categoryLabel: 'Потолки и балюстрада',
+    ratio: 'portrait',
+    title: 'Балюстрада второго этажа, кессонный потолок и буазери',
+    place: 'Московская область',
+    image: 'images/work-balustrade-ceiling.jpg',
+    summary: 'Ограждение антресоли с точёными балясинами и резным фризом, глубокий кессонный потолок под галереей и настенные панели.',
+    description:
+      'Единый столярный ансамбль двусветной гостиной: резной карниз по периметру перекрытия, кессонный потолок со встроенными светильниками, дверной портал и настенные панели буазери из массива.',
+    specs: {
+      'Порода дерева': 'Массив дуба в глубокой тонировке',
+      'Элементы': 'Балюстрада, кессоны, буазери, резной фриз',
+      'Свет': 'Интегрированные потолочные светильники в кессонах',
+      'Работа': 'Полный цикл в цеху д. Соболево'
+    },
+    inquiryType: 'Кессонный потолок или буазери'
+  },
+  {
+    id: 'work-carved-heraldic',
+    categories: ['ceilings', 'doors'],
+    categoryLabel: 'Резьба и буазери',
+    ratio: 'landscape',
     title: 'Резные геральдические панно и классические буазери',
-    place: 'Москва · 2024',
+    place: 'Москва',
     image: 'images/carved-panel.jpg',
-    summary: 'Объёмная художественная резьба по массиву дуба с патинированием под старую бронзу и классическая отделка стен.',
+    summary: 'Объёмная художественная резьба по массиву дуба с патинированием под старую бронзу и парадная отделка стен.',
     description:
-      'Ручная доработка рельефа, плетение декоративного багета и многослойное патинирование позволяют добиться глубокой игры света. Изготавливаем фамильные и государственные гербы, панно, резные фризы и порталы.',
+      'Ручная доработка рельефа, плетение декоративного багета и многослойное патинирование дают глубокую игру света. Изготавливаем государственные и фамильные гербы, резные панно, капители и порталы.',
     specs: {
       'Порода дерева': 'Цельный массив дуба и бука',
-      'Техника': 'Резьба по дереву, ручное патинирование',
+      'Техника': 'Художественная резьба и ручное патинирование',
       'Отделка': 'Тонировка, бронзовая патина, защитный лак',
       'Срок': '3–4 недели на комплект'
     },
-    inquiryType: 'Резные изделия и декор'
-  },
-  {
-    id: 'walkin-wardrobe',
-    category: 'furniture',
-    categoryLabel: 'Кабинеты и мебель',
-    title: 'Гардеробная комната и филёнчатые двери из массива',
-    place: 'КП «Миллениум Парк», МО · 2025',
-    image: 'images/dressing-room.jpg',
-    summary: 'Открытые секции и витрины с тёплой подсветкой, центральный комод-остров и межкомнатная дверь в одном оттенке.',
-    description:
-      'Продуманная эргономика хранения под конкретный гардероб владельцев: мягкая светодиодная подсветка утоплена прямо в деревянные стойки, ящики отделаны светлой замшей, а латунные ручки выточены под заказ.',
-    specs: {
-      'Материалы': 'Орех, массив дуба, дымчатое стекло',
-      'Фурнитура': 'Hafele и Blum',
-      'Площадь': '22 м² + дверной блок из массива',
-      'Срок': '6 недель'
-    },
-    inquiryType: 'Кабинет, библиотека или шкаф'
+    inquiryType: 'Резьба и индивидуальный декор'
   }
 ];
 
@@ -332,20 +222,14 @@ const REQUISITES_TEXT = [
   'Генеральный директор: Оберюхтин Алексей Александрович (ИНН 501204399621)',
   'Производство: Московская область, д. Соболево (работаем по всей России)',
   'Салон / офис: г. Москва, ул. Шоссейная, д. 90, корп. 13',
-  'Юридический адрес: г. Москва, ул. Цимлянская, д. 3, корп. 2',
+  'Юридический адрес: 109382, г. Москва, ул. Цимлянская, д. 3, корп. 2',
   'Телефоны: +7 (495) 772-07-34, +7 (925) 772-07-34',
   'Email: info@leskvanta.ru | Сайт: leskvanta.ru'
 ].join('\n');
 
 document.addEventListener('DOMContentLoaded', () => {
-  const housesTrack = document.getElementById('housesTrack');
-  const housesDots = document.getElementById('housesDots');
-  const housesCounter = document.getElementById('housesCounter');
-  const housesPrev = document.getElementById('housesPrev');
-  const housesNext = document.getElementById('housesNext');
-
   const grid = document.getElementById('portfolioGrid');
-  const filterTabs = document.querySelectorAll('.filter-tab');
+  const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
   const modal = document.getElementById('projectModal');
   const modalImage = document.getElementById('modalImage');
   const modalCategory = document.getElementById('modalCategory');
@@ -361,12 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentFilter = 'all';
   let visibleProjects = [...PROJECTS];
-  let modalList = [...HOUSES];
+  let modalList = [...PROJECTS];
   let activeModalIndex = 0;
-  let activeHouseIndex = 0;
   let toastTimer = null;
 
-  /* ---------- Уведомление ---------- */
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -379,152 +261,72 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2400);
   }
 
-  function formatRub(num) {
-    const clean = Math.max(0, Number(num) || 0);
-    return `${clean.toLocaleString('ru-RU')} ₽`;
-  }
-
   function escapeHtml(str) {
-    return String(str)
+    return String(str ?? '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  /* ---------- Карусель 10 деревянных домов ---------- */
-  if (housesTrack && housesDots) {
-    housesTrack.innerHTML = HOUSES.map(
-      (house, idx) => `
-        <article class="house-slide" data-house-index="${idx}" tabindex="0" role="button" aria-label="Открыть подробности: ${house.title}">
-          <div class="house-slide-media">
-            <img src="${house.image}" alt="${house.title}" loading="${idx < 2 ? 'eager' : 'lazy'}">
-          </div>
-          <div class="house-slide-body">
-            <div>
-              <h3 class="house-slide-title">${house.title}</h3>
-              <p class="house-slide-region">${house.place}</p>
-            </div>
-            <div>
-              <p class="house-slide-wood"><strong>Дерево:</strong> ${house.woodShort}</p>
-              <p class="house-slide-desc">${house.summary}</p>
-              <span class="house-slide-link">Характеристики и детали →</span>
-            </div>
-          </div>
-        </article>
-      `
-    ).join('');
-
-    housesDots.innerHTML = HOUSES.map(
-      (house, idx) => `
-        <button type="button" class="house-dot${idx === 0 ? ' is-active' : ''}" data-dot-index="${idx}" title="${house.title}">
-          ${String(idx + 1).padStart(2, '0')}
-        </button>
-      `
-    ).join('');
-
-    const slideEls = Array.from(housesTrack.querySelectorAll('.house-slide'));
-    const dotEls = Array.from(housesDots.querySelectorAll('.house-dot'));
-
-    function updateHouseIndicator(index) {
-      activeHouseIndex = Math.max(0, Math.min(HOUSES.length - 1, index));
-      if (housesCounter) {
-        housesCounter.textContent = `${activeHouseIndex + 1} / ${HOUSES.length}`;
-      }
-      dotEls.forEach((dot, i) => dot.classList.toggle('is-active', i === activeHouseIndex));
-    }
-
-    function scrollToHouse(index) {
-      const targetIdx = (index + HOUSES.length) % HOUSES.length;
-      const slide = slideEls[targetIdx];
-      if (!slide) return;
-      housesTrack.scrollTo({
-        left: slide.offsetLeft - housesTrack.offsetLeft,
-        behavior: 'smooth'
-      });
-      updateHouseIndicator(targetIdx);
-    }
-
-    housesPrev?.addEventListener('click', () => scrollToHouse(activeHouseIndex - 1));
-    housesNext?.addEventListener('click', () => scrollToHouse(activeHouseIndex + 1));
-
-    housesDots.addEventListener('click', (event) => {
-      const dot = event.target.closest('.house-dot');
-      if (!dot) return;
-      scrollToHouse(Number(dot.dataset.dotIndex));
-    });
-
-    let scrollSyncTimer = null;
-    housesTrack.addEventListener('scroll', () => {
-      clearTimeout(scrollSyncTimer);
-      scrollSyncTimer = setTimeout(() => {
-        const trackLeft = housesTrack.scrollLeft + housesTrack.offsetLeft;
-        let closestIdx = 0;
-        let minDiff = Infinity;
-        slideEls.forEach((slide, idx) => {
-          const diff = Math.abs(slide.offsetLeft - trackLeft);
-          if (diff < minDiff) {
-            minDiff = diff;
-            closestIdx = idx;
-          }
-        });
-        updateHouseIndicator(closestIdx);
-      }, 60);
-    });
-
-    housesTrack.addEventListener('click', (event) => {
-      const slide = event.target.closest('.house-slide');
-      if (!slide) return;
-      openModal(Number(slide.dataset.houseIndex), HOUSES);
-    });
-
-    housesTrack.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        scrollToHouse(activeHouseIndex + 1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        scrollToHouse(activeHouseIndex - 1);
-      } else if (event.key === 'Enter' || event.key === ' ') {
-        const slide = event.target.closest('.house-slide');
-        if (!slide) return;
-        event.preventDefault();
-        openModal(Number(slide.dataset.houseIndex), HOUSES);
-      }
-    });
+  /* ---------- Портфолио реальных работ ---------- */
+  function getFilteredProjects(filter) {
+    if (filter === 'all') return [...PROJECTS];
+    const allWithHero = [HERO_PROJECT, ...PROJECTS];
+    return allWithHero.filter((item) => item.categories.includes(filter));
   }
 
-  /* ---------- Портфолио мебели и интерьеров ---------- */
   function renderProjects(filter) {
     currentFilter = filter;
-    if (filter === 'all') {
-      visibleProjects = [...PROJECTS];
-    } else if (filter === 'stairs') {
-      visibleProjects = [HERO_PROJECT, ...PROJECTS.filter((item) => item.category === 'stairs')];
-    } else {
-      visibleProjects = PROJECTS.filter((item) => item.category === filter);
-    }
+    visibleProjects = getFilteredProjects(filter);
 
+    if (!grid) return;
     grid.innerHTML = visibleProjects
-      .map(
-        (project, idx) => `
-          <article class="project-card" data-index="${idx}" tabindex="0" role="button" aria-label="Открыть проект: ${project.title}">
+      .map((project, idx) => {
+        const landscapeClass = project.ratio === 'landscape' ? ' is-landscape' : '';
+        return `
+          <article class="project-card${landscapeClass}" data-index="${idx}" tabindex="0" role="button" aria-label="Открыть работу: ${escapeHtml(project.title)}">
             <div class="project-media">
-              <img src="${project.image}" alt="${project.title}" loading="${idx < 2 ? 'eager' : 'lazy'}">
+              <img src="${project.image}" alt="${escapeHtml(project.title)}" loading="${idx < 3 ? 'eager' : 'lazy'}">
             </div>
             <div class="project-meta-top">
-              <h3 class="project-title">${project.title}</h3>
-              <span class="project-place">${project.place}</span>
+              <h3 class="project-title">${escapeHtml(project.title)}</h3>
+              <span class="project-place">${escapeHtml(project.place)}</span>
             </div>
-            <p class="project-summary">${project.summary}</p>
-            <span class="project-tags">${project.categoryLabel} · ${project.specs['Порода дерева'] || project.specs['Материалы']}</span>
+            <p class="project-summary">${escapeHtml(project.summary)}</p>
+            <span class="project-tags">${escapeHtml(project.categoryLabel)} · ${escapeHtml(project.specs['Порода дерева'] || project.specs['Материалы'])}</span>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
+  function setActiveFilter(nextFilter) {
+    filterTabs.forEach((tab) => {
+      const active = tab.dataset.filter === nextFilter;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    renderProjects(nextFilter);
+  }
+
   renderProjects('all');
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const nextFilter = tab.dataset.filter;
+      if (nextFilter === currentFilter) return;
+      setActiveFilter(nextFilter);
+    });
+  });
+
+  /* Клик по направлению в блоке «Что мы делаем» переключает фильтр портфолио */
+  document.querySelectorAll('[data-jump-filter]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetFilter = link.dataset.jumpFilter;
+      if (targetFilter) setActiveFilter(targetFilter);
+    });
+  });
 
   /* Открытие главного объекта из Hero */
   const heroTrigger = document.getElementById('heroProjectTrigger');
@@ -539,28 +341,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const nextFilter = tab.dataset.filter;
-      if (nextFilter === currentFilter) return;
-
-      filterTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-
-      renderProjects(nextFilter);
-    });
-  });
-
-  grid.addEventListener('click', (event) => {
+  grid?.addEventListener('click', (event) => {
     const card = event.target.closest('.project-card');
     if (!card) return;
     openModal(Number(card.dataset.index), visibleProjects);
   });
 
-  grid.addEventListener('keydown', (event) => {
+  grid?.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const card = event.target.closest('.project-card');
     if (!card) return;
@@ -586,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () => {
       .map(
         ([label, value]) => `
         <div class="modal-spec-row">
-          <dt>${label}</dt>
-          <dd>${value}</dd>
+          <dt>${escapeHtml(label)}</dt>
+          <dd>${escapeHtml(value)}</dd>
         </div>
       `
       )
@@ -608,14 +395,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('no-scroll');
   }
 
-  modal.querySelectorAll('[data-close-modal]').forEach((el) => {
+  modal?.querySelectorAll('[data-close-modal]').forEach((el) => {
     el.addEventListener('click', closeModal);
   });
 
-  modalPrev.addEventListener('click', () => populateModal(activeModalIndex - 1));
-  modalNext.addEventListener('click', () => populateModal(activeModalIndex + 1));
+  modalPrev?.addEventListener('click', () => populateModal(activeModalIndex - 1));
+  modalNext?.addEventListener('click', () => populateModal(activeModalIndex + 1));
 
-  modalInquireBtn.addEventListener('click', () => {
+  modalInquireBtn?.addEventListener('click', () => {
     const project = modalList[activeModalIndex];
     closeModal();
     const select = document.getElementById('projectType');
@@ -626,35 +413,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (message && project) {
       message.value = `Интересует похожий проект: «${project.title}».`;
     }
-    const contacts = document.getElementById('contacts');
-    if (contacts) {
-      contacts.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('clientName')?.focus(), 450);
-    }
+    document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('clientName')?.focus(), 450);
   });
 
   document.addEventListener('keydown', (event) => {
-    if (!modal.classList.contains('is-open')) return;
+    if (!modal?.classList.contains('is-open')) return;
     if (event.key === 'Escape') closeModal();
     if (event.key === 'ArrowLeft') populateModal(activeModalIndex - 1);
     if (event.key === 'ArrowRight') populateModal(activeModalIndex + 1);
   });
 
   /* ---------- Кнопка блока Дизайнерский проект ---------- */
-  const orderDesignBtn = document.getElementById('orderDesignBtn');
-
-  if (orderDesignBtn) {
-    orderDesignBtn.addEventListener('click', () => {
-      const select = document.getElementById('projectType');
-      const message = document.getElementById('clientMessage');
-      if (select) select.value = 'Дизайнерский проект с командой';
-      if (message && !message.value.trim()) {
-        message.value = 'Хочу разработать индивидуальный дизайн-проект вместе с вашей командой.';
-      }
-      document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => document.getElementById('clientName')?.focus(), 450);
-    });
-  }
+  document.getElementById('orderDesignBtn')?.addEventListener('click', () => {
+    const select = document.getElementById('projectType');
+    const message = document.getElementById('clientMessage');
+    if (select) select.value = 'Дизайнерский проект с командой';
+    if (message && !message.value.trim()) {
+      message.value = 'Хочу разработать индивидуальный дизайн-проект вместе с вашей командой.';
+    }
+    document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('clientName')?.focus(), 450);
+  });
 
   /* ---------- Копирование реквизитов ---------- */
   async function copyText(text, label) {
@@ -711,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------- Подсветка активного раздела в шапке ---------- */
-  const navLinks = Array.from(document.querySelectorAll('.main-nav a'));
+  const navLinks = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
   const observedSections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
@@ -733,39 +513,123 @@ document.addEventListener('DOMContentLoaded', () => {
     observedSections.forEach((sec) => observer.observe(sec));
   }
 
-  /* ---------- Форма обратной связи ---------- */
+  /* ---------- Cookie-уведомление (152-ФЗ) ---------- */
+  const cookieBanner = document.getElementById('cookieBanner');
+  const COOKIE_KEY = 'leskvanta_cookie_consent_v1';
+
+  if (cookieBanner) {
+    let savedChoice = null;
+    try {
+      savedChoice = localStorage.getItem(COOKIE_KEY);
+    } catch {
+      savedChoice = null;
+    }
+
+    if (!savedChoice) {
+      cookieBanner.hidden = false;
+    }
+
+    const saveCookieChoice = (choice) => {
+      try {
+        localStorage.setItem(COOKIE_KEY, choice);
+      } catch {
+        // ignore storage restrictions
+      }
+      cookieBanner.hidden = true;
+    };
+
+    document.getElementById('cookieAcceptAll')?.addEventListener('click', () => saveCookieChoice('all'));
+    document.getElementById('cookieEssential')?.addEventListener('click', () => saveCookieChoice('essential'));
+  }
+
+  /* ---------- Форма обратной связи -> POST /api/lead (Telegram-бот) ---------- */
   const form = document.getElementById('inquiryForm');
   const formStatus = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitLeadBtn');
 
   if (form && formStatus) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+
       const name = form.elements.name.value.trim();
       const phone = form.elements.phone.value.trim();
+      const city = form.elements.city.value.trim();
       const type = form.elements.type.value;
       const message = form.elements.message.value.trim();
+      const website = form.elements.website.value;
+      const consent = form.elements.consent.checked;
+      const marketingConsent = form.elements.marketingConsent.checked;
 
-      if (!name || phone.length < 6) {
-        formStatus.textContent = 'Пожалуйста, укажите имя и контактный телефон или мессенджер.';
+      if (name.length < 2 || phone.length < 6) {
+        formStatus.textContent = 'Пожалуйста, укажите имя и контактный телефон или Telegram.';
         formStatus.classList.add('is-error');
         formStatus.hidden = false;
         return;
       }
 
-      formStatus.classList.remove('is-error');
-      const mailSubject = encodeURIComponent(`Заявка с сайта Лескванта: ${type}`);
-      const mailBody = encodeURIComponent(
-        `Имя: ${name}\nКонтакт: ${phone}\nНаправление: ${type}\nКомментарий: ${message || '—'}`
-      );
+      if (!consent) {
+        formStatus.textContent = 'Для отправки заявки нужно отметить согласие на обработку персональных данных (152-ФЗ).';
+        formStatus.classList.add('is-error');
+        formStatus.hidden = false;
+        return;
+      }
 
-      formStatus.innerHTML = `
-        Спасибо, ${escapeHtml(name)}! Заявка по направлению «${escapeHtml(type)}» принята.
-        Мы свяжемся с вами по номеру ${escapeHtml(phone)}.
-        Если удобно, можете также сразу отправить текст на почту
-        <a href="mailto:info@leskvanta.ru?subject=${mailSubject}&body=${mailBody}" style="text-decoration: underline;">info@leskvanta.ru</a>.
-      `;
-      formStatus.hidden = false;
-      form.reset();
+      const origBtnText = submitBtn ? submitBtn.textContent : 'Отправить заявку';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+      }
+      formStatus.hidden = true;
+
+      try {
+        const res = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            phone,
+            city,
+            type,
+            message,
+            website,
+            consent,
+            marketingConsent,
+            pageUrl: window.location.href
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Не удалось отправить заявку. Попробуйте ещё раз.');
+        }
+
+        const leadNum = data.leadId ? ` (${escapeHtml(data.leadId)})` : '';
+        formStatus.classList.remove('is-error');
+        formStatus.innerHTML = `
+          Спасибо, ${escapeHtml(name)}! Заявка${leadNum} по&nbsp;направлению «${escapeHtml(type)}» принята.
+          Мы свяжемся с&nbsp;вами по&nbsp;контакту ${escapeHtml(phone)}.
+        `;
+        formStatus.hidden = false;
+        form.reset();
+      } catch (err) {
+        const mailSubject = encodeURIComponent(`Заявка с сайта Лескванта: ${type}`);
+        const mailBody = encodeURIComponent(
+          `Имя: ${name}\nКонтакт: ${phone}\nГород: ${city || '—'}\nНаправление: ${type}\nКомментарий: ${message || '—'}`
+        );
+        formStatus.classList.add('is-error');
+        formStatus.innerHTML = `
+          ${escapeHtml(err.message || 'Ошибка при отправке.')}
+          Вы можете позвонить нам <a href="tel:+74957720734" style="text-decoration: underline;">+7 (495) 772-07-34</a>
+          или отправить заявку на&nbsp;<a href="mailto:info@leskvanta.ru?subject=${mailSubject}&body=${mailBody}" style="text-decoration: underline;">info@leskvanta.ru</a>.
+        `;
+        formStatus.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+      }
     });
   }
 });
