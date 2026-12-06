@@ -86,13 +86,14 @@ const HERO_PROJECT = {
 
 function makeWork(id, category, title, image, material, desc) {
   const meta = CATEGORY_META[category];
+  const versionedImage = image.startsWith('images/gallery/') ? `${image}?v=2` : image;
   return {
     id,
     category,
     categoryLabel: meta.label,
     title,
     place: 'Производство Лескванта · д. Соболево',
-    image,
+    image: versionedImage,
     material,
     description:
       desc ||
