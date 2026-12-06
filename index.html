@@ -157,7 +157,7 @@
         </div>
 
         <div class="services-grid">
-          <a href="#projects" class="service-item" data-jump-filter="furniture">
+          <a href="#projects" class="service-item" data-jump-filter="cabinets">
             <span class="service-num">01</span>
             <h3>Встроенные шкафы и&nbsp;гардеробные</h3>
             <p>Шкафы от&nbsp;пола до&nbsp;потолка в&nbsp;эмали и&nbsp;шпоне, без&nbsp;зазоров к&nbsp;лепнине и&nbsp;карнизам, с&nbsp;фурнитурой Blum и&nbsp;Hettich.</p>
@@ -172,48 +172,55 @@
             <h3>Двери, арки и&nbsp;резные порталы</h3>
             <p>Межкомнатные филёнчатые двери, высокие порталы с&nbsp;капителями и&nbsp;каннелюрами, арки, наличники и&nbsp;доборы в&nbsp;едином тоне.</p>
           </a>
-          <a href="#projects" class="service-item" data-jump-filter="furniture">
+          <a href="#projects" class="service-item" data-jump-filter="libraries">
             <span class="service-num">04</span>
-            <h3>Библиотеки, кабинеты и&nbsp;кухни</h3>
-            <p>Стеллажи вокруг каминов и&nbsp;ТВ-зон со&nbsp;встроенной LED-подсветкой, рабочие столы, буфеты и&nbsp;кухонные гарнитуры.</p>
+            <h3>Библиотеки, кабинеты и&nbsp;переговорные</h3>
+            <p>Стеллажи вокруг каминов и&nbsp;ТВ-зон со&nbsp;встроенной LED-подсветкой, рабочие столы, буфеты и&nbsp;кабинетная мебель.</p>
           </a>
-          <a href="#projects" class="service-item" data-jump-filter="ceilings">
+          <a href="#projects" class="service-item" data-jump-filter="panels">
             <span class="service-num">05</span>
-            <h3>Кессонные потолки и&nbsp;буазери</h3>
-            <p>Сложная геометрия скатных и&nbsp;мансардных потолков, стеновые панели, экраны на&nbsp;радиаторы и&nbsp;оформление проёмов.</p>
+            <h3>Потолки, буазери и&nbsp;отделка</h3>
+            <p>Сложная геометрия скатных и&nbsp;мансардных потолков, стеновые панели, реечные стены, экраны на&nbsp;радиаторы и&nbsp;проёмы.</p>
           </a>
-          <a href="#projects" class="service-item" data-jump-filter="ceilings">
+          <a href="#projects" class="service-item" data-jump-filter="furniture">
             <span class="service-num">06</span>
-            <h3>Резьба, фурнитура и&nbsp;декор</h3>
-            <p>Художественная резьба, резные навершия, патинирование, латунные вставки и&nbsp;индивидуальные геральдические панно.</p>
+            <h3>Мебель, столы, резьба и&nbsp;гербы</h3>
+            <p>Столы из&nbsp;массива и&nbsp;шпона корня, стойки ресепшн, консоли, киоты, художественная резьба, патина и&nbsp;гербы.</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Портфолио реальных работ -->
+    <!-- Библиотека реальных работ -->
     <section class="section portfolio-section" id="projects">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Портфолио · Реальные объекты</p>
+            <p class="eyebrow">Библиотека проектов · Реальные фотографии</p>
             <h2>Наши выполненные работы</h2>
           </div>
           <p class="section-intro">
-            Фотографии интерьеров, лестниц, шкафов, дверей и&nbsp;потолков, изготовленных и&nbsp;смонтированных
-            нашим цехом. Нажмите на&nbsp;любую работу, чтобы открыть крупный вид и&nbsp;характеристики.
+            Большая подборка реальных объектов по&nbsp;категориям: лестницы, шкафы, библиотеки, двери,
+            порталы, потолки и&nbsp;резная мебель. Нажмите на&nbsp;любое фото, чтобы рассмотреть детали.
           </p>
         </div>
 
-        <div class="filter-tabs" role="tablist" aria-label="Фильтр выполненных работ">
-          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все работы</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="stairs">Лестницы и&nbsp;балюстрады</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="furniture">Шкафы и&nbsp;библиотеки</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="doors">Двери, арки и&nbsp;порталы</button>
-          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ceilings">Потолки и&nbsp;резьба</button>
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Фильтр библиотеки работ">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все работы <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="stairs">Лестницы <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="cabinets">Шкафы и&nbsp;гардеробные <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="libraries">Библиотеки и&nbsp;кабинеты <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="doors">Двери и&nbsp;порталы <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="panels">Потолки и&nbsp;буазери <span class="tab-count"></span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="furniture">Мебель, столы и&nbsp;резьба <span class="tab-count"></span></button>
         </div>
 
-        <div class="portfolio-grid" id="portfolioGrid"></div>
+        <div class="library-grid" id="portfolioGrid"></div>
+
+        <div class="library-more" id="libraryMore" hidden>
+          <button type="button" class="btn btn-primary" id="loadMoreBtn">Показать ещё</button>
+          <button type="button" class="text-link" id="showAllBtn">Показать всю библиотеку <span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </section>
 

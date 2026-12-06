@@ -597,30 +597,44 @@ p {
   line-height: 1.6;
 }
 
-/* ---------- Портфолио реальных работ ---------- */
+/* ---------- Библиотека реальных работ ---------- */
 
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 26px;
-  margin-bottom: 42px;
+  gap: 14px 24px;
+  margin-bottom: 38px;
 }
 
 .filter-tab {
   padding: 6px 0;
   border: 0;
   background: transparent;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 500;
   color: var(--ink-soft);
   cursor: pointer;
   position: relative;
   transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.tab-count {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  opacity: 0.78;
 }
 
 .filter-tab:hover,
 .filter-tab.is-active {
   color: var(--ink);
+}
+
+.filter-tab.is-active .tab-count {
+  color: var(--accent);
+  opacity: 1;
 }
 
 .filter-tab::after {
@@ -640,22 +654,18 @@ p {
   transform: scaleX(1);
 }
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 50px 30px;
+.library-grid {
+  columns: 3 320px;
+  column-gap: 26px;
 }
 
 .project-card {
-  grid-column: span 2;
+  break-inside: avoid;
+  margin-bottom: 34px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.project-card.is-landscape {
-  grid-column: span 3;
+  gap: 10px;
 }
 
 .project-media {
@@ -666,58 +676,47 @@ p {
 
 .project-media img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  transition: transform 0.7s var(--ease);
-}
-
-.project-card.is-landscape .project-media img {
-  aspect-ratio: 4 / 3;
+  height: auto;
+  display: block;
+  transition: transform 0.65s var(--ease);
 }
 
 .project-card:hover .project-media img {
   transform: scale(1.028);
 }
 
-.project-meta-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 14px;
-}
-
 .project-title {
   font-family: var(--font-serif);
-  font-size: 1.52rem;
+  font-size: 1.38rem;
   font-weight: 500;
   line-height: 1.18;
   color: var(--ink);
   transition: color 0.2s ease;
 }
 
-.project-card.is-landscape .project-title {
-  font-size: 1.72rem;
-}
-
 .project-card:hover .project-title {
   color: var(--accent);
-}
-
-.project-place {
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.project-summary {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  line-height: 1.58;
 }
 
 .project-tags {
   font-size: 0.79rem;
   color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.library-more {
+  margin-top: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.library-more[hidden] {
+  display: none;
 }
 
 /* ---------- Дизайнерский проект ---------- */
@@ -1703,13 +1702,9 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .portfolio-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .project-card,
-  .project-card.is-landscape {
-    grid-column: span 1;
+  .library-grid {
+    columns: 2 260px;
+    column-gap: 20px;
   }
 
   .hero-top,
@@ -1755,7 +1750,10 @@ p {
     padding: 68px 0;
   }
 
-  .portfolio-grid,
+  .library-grid {
+    columns: 1;
+  }
+
   .facts-row,
   .process-grid,
   .services-grid,
